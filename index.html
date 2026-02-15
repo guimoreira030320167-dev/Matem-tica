@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MathMaster - Aprenda Matemática de Forma Divertida</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;600;700&family=Nunito:wght@400;600;700;800&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary: #6366f1;
+            --secondary: #ec4899;
+            --accent: #f59e0b;
+            --success: #10b981;
+            --dark: #1e293b;
+            --light: #f8fafc;
+            --gradient-1: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-2: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --gradient-3: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --gradient-4: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+            --gradient-5: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+        }
+        
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: var(--light);
+            color: var(--dark);
+            overflow-x: hidden;
+        }
+        
+        /* Header Animado */
+        header {
+            background: var(--gradient-1);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+        
+        header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: moveGrid 20s linear infinite;
+        }
+        
+        @keyframes moveGrid {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+        
+        h1 {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+            text-shadow: 3px 3px 0px rgba(0,0,0,0.2);
+            position: relative;
+            z-index: 1;
+            animation: bounce 2s ease infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .subtitle {
+            font-size: 1.3rem;
+            margin-top: 0.5rem;
+            opacity: 0.95;
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* Navegação */
+        nav {
+            background: white;
+            padding: 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+        
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        
+        .nav-btn {
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 50px;
+            font-family: 'Nunito', sans-serif;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .nav-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: left 0.5s;
+        }
+        
+        .nav-btn:hover::before {
+            left: 100%;
+        }
+        
+        .nav-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+        
+        .btn-add { background: var(--gradient-1); color: white; }
+        .btn-sub { background: var(--gradient-2); color: white; }
+        .btn-mul { background: var(--gradient-3); color: white; }
+        .btn-div { background: var(--gradient-4); color: white; }
+        .btn-pow { background: var(--gradient-5); color: white; }
+        
+        /* Container Principal */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        /* Cards de Operações */
+        .operation-card {
+            background: white;
+            border-radius: 30px;
+            padding: 3rem;
+            margin: 3rem 0;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+            position: relative;
+            overflow: hidden;
+            display: none;
+            animation: slideIn 0.6s ease;
+        }
+        
+        .operation-card.active {
+            display: block;
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .operation-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 8px;
+        }
+        
+        .card-add::before { background: var(--gradient-1); }
+        .card-sub::before { background: var(--gradient-2); }
+        .card-mul::before { background: var(--gradient-3); }
+        .card-div::before { background: var(--gradient-4); }
+        .card-pow::before { background: var(--gradient-5); }
+        
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: white;
+            font-weight: bold;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        .icon-add { background: var(--gradient-1); }
+        .icon-sub { background: var(--gradient-2); }
+        .icon-mul { background: var(--gradient-3); }
+        .icon-div { background: var(--gradient-4); }
+        .icon-pow { background: var(--gradient-5); }
+        
+        h2 {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 2.5rem;
+            color: var(--dark);
+        }
+        
+        .concept {
+            background: #f1f5f9;
+            padding: 2rem;
+            border-radius: 20px;
+            margin: 2rem 0;
+            border-left: 6px solid;
+        }
+        
+        .card-add .concept { border-left-color: #6366f1; }
+        .card-sub .concept { border-left-color: #ec4899; }
+        .card-mul .concept { border-left-color: #4facfe; }
+        .card-div .concept { border-left-color: #43e97b; }
+        .card-pow .concept { border-left-color: #fa709a; }
+        
+        .concept h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+        
+        .concept p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #475569;
+        }
+        
+        .formula-box {
+            background: var(--dark);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 15px;
+            text-align: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin: 1.5rem 0;
+            font-family: 'Courier New', monospace;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            transform: perspective(1000px) rotateX(10deg);
+            transition: transform 0.3s;
+        }
+        
+        .formula-box:hover {
+            transform: perspective(1000px) rotateX(0deg);
+        }
+        
+        /* Exemplos Interativos */
+        .examples {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        .example-card {
+            background: linear-gradient(145deg, #ffffff, #f0f0f0);
+            padding: 1.5rem;
+            border-radius: 20px;
+            box-shadow: 5px 5px 15px #d1d5db, -5px -5px 15px #ffffff;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .example-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 8px 8px 20px #d1d5db, -8px -8px 20px #ffffff;
+        }
+        
+        .example-card h4 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            font-size: 1.2rem;
+        }
+        
+        .calculation {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--dark);
+            text-align: center;
+            padding: 1rem;
+            background: white;
+            border-radius: 10px;
+            margin-top: 0.5rem;
+        }
+        
+        /* Seção de Prática */
+        .practice-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 3rem;
+            border-radius: 30px;
+            margin-top: 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .practice-section::before {
+            content: '✏️';
+            position: absolute;
+            font-size: 15rem;
+            opacity: 0.1;
+            right: -50px;
+            top: -50px;
+            transform: rotate(-15deg);
+        }
+        
+        .practice-section h3 {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .quiz-container {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            border-radius: 20px;
+            margin-top: 1.5rem;
+        }
+        
+        .question {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+        }
+        
+        .options {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+        
+        .option {
+            background: white;
+            color: var(--dark);
+            border: none;
+            padding: 1rem;
+            border-radius: 15px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        
+        .option:hover {
+            transform: scale(1.05);
+            background: #f0f9ff;
+        }
+        
+        .option.correct {
+            background: var(--success);
+            color: white;
+            animation: correct 0.5s ease;
+        }
+        
+        .option.wrong {
+            background: #ef4444;
+            color: white;
+            animation: shake 0.5s ease;
+        }
+        
+        @keyframes correct {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+        
+        .feedback {
+            margin-top: 1rem;
+            padding: 1rem;
+            border-radius: 10px;
+            text-align: center;
+            font-weight: bold;
+            display: none;
+        }
+        
+        .feedback.show {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Calculadora Interativa */
+        .calculator {
+            background: #1e293b;
+            padding: 2rem;
+            border-radius: 25px;
+            margin-top: 2rem;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+        }
+        
+        .calc-display {
+            background: #0f172a;
+            color: #4ade80;
+            font-size: 2.5rem;
+            padding: 1.5rem;
+            border-radius: 15px;
+            text-align: right;
+            font-family: 'Courier New', monospace;
+            margin-bottom: 1.5rem;
+            min-height: 80px;
+            word-wrap: break-word;
+            box-shadow: inset 0 2px 10px rgba(0,0,0,0.5);
+        }
+        
+        .calc-buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+        }
+        
+        .calc-btn {
+            padding: 1.5rem;
+            border: none;
+            border-radius: 15px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s;
+            background: #334155;
+            color: white;
+        }
+        
+        .calc-btn:hover {
+            background: #475569;
+            transform: translateY(-2px);
+        }
+        
+        .calc-btn:active {
+            transform: translateY(0);
+        }
+        
+        .calc-btn.operator {
+            background: var(--accent);
+            color: white;
+        }
+        
+        .calc-btn.operator:hover {
+            background: #d97706;
+        }
+        
+        .calc-btn.equals {
+            background: var(--success);
+            grid-column: span 2;
+        }
+        
+        .calc-btn.equals:hover {
+            background: #059669;
+        }
+        
+        .calc-btn.clear {
+            background: #ef4444;
+        }
+        
+        .calc-btn.clear:hover {
+            background: #dc2626;
+        }
+        
+        /* Propriedades */
+        .properties {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        .property-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border-top: 5px solid;
+            transition: transform 0.3s;
+        }
+        
+        .property-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .card-add .property-card { border-top-color: #6366f1; }
+        .card-sub .property-card { border-top-color: #ec4899; }
+        .card-mul .property-card { border-top-color: #4facfe; }
+        .card-div .property-card { border-top-color: #43e97b; }
+        .card-pow .property-card { border-top-color: #fa709a; }
+        
+        .property-card h4 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+        
+        .property-card ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .property-card li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+        
+        .property-card li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--success);
+            font-weight: bold;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 3rem 2rem;
+            margin-top: 5rem;
+        }
+        
+        footer p {
+            font-size: 1.1rem;
+            opacity: 0.8;
+        }
+        
+        .hearts {
+            color: #ec4899;
+            animation: heartbeat 1.5s ease infinite;
+            display: inline-block;
+        }
+        
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+        
+        /* Responsivo */
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5rem; }
+            h2 { font-size: 1.8rem; }
+            .operation-card { padding: 1.5rem; }
+            .options { grid-template-columns: 1fr; }
+            .calc-buttons { grid-template-columns: repeat(4, 1fr); gap: 0.5rem; }
+            .calc-btn { padding: 1rem; font-size: 1rem; }
+        }
+        
+        /* Animações de entrada */
+        .fade-in {
+            animation: fadeIn 0.8s ease;
+        }
+        
+        /* Dicas */
+        .tip-box {
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+            border-left: 6px solid #f59e0b;
+            padding: 1.5rem;
+            border-radius: 15px;
+            margin: 2rem 0;
+            position: relative;
+        }
+        
+        .tip-box::before {
+            content: '💡';
+            font-size: 2rem;
+            position: absolute;
+            top: -15px;
+            left: 20px;
+            background: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        
+        .tip-box h4 {
+            color: #92400e;
+            margin-bottom: 0.5rem;
+            margin-top: 0.5rem;
+        }
+        
+        .tip-box p {
+            color: #78350f;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🚀 MathMaster</h1>
+        <p class="subtitle">Aprenda Matemática de Forma Divertida e Interativa!</p>
+    </header>
+    
+    <nav>
+        <div class="nav-container">
+            <button class="nav-btn btn-add" onclick="showOperation('add')">➕ Adição</button>
+            <button class="nav-btn btn-sub" onclick="showOperation('sub')">➖ Subtração</button>
+            <button class="nav-btn btn-mul" onclick="showOperation('mul')">✖️ Multiplicação</button>
+            <button class="nav-btn btn-div" onclick="showOperation('div')">➗ Divisão</button>
+            <button class="nav-btn btn-pow" onclick="showOperation('pow')">🔢 Potência</button>
+        </div>
+    </nav>
+    
+    <div class="container">
+        <!-- Adição -->
+        <div id="add" class="operation-card card-add active">
+            <div class="card-header">
+                <div class="icon icon-add">+</div>
+                <h2>Adição</h2>
+            </div>
+            
+            <div class="concept">
+                <h3>O que é Adição?</h3>
+                <p>A adição é a operação matemática que consiste em <strong>juntar, acrescentar ou somar</strong> quantidades. É representada pelo sinal de mais (+). O resultado da adição chama-se <strong>soma</strong> e os números que estão sendo somados chamam-se <strong>parcelas</strong>.</p>
+                <div class="formula-box">a + b = soma</div>
+            </div>
+            
+            <div class="examples">
+                <div class="example-card">
+                    <h4>Exemplo 1</h4>
+                    <div class="calculation">5 + 3 = 8</div>
+                </div>
+                <div class="example-card">
+                    <h4>Exemplo 2</h4>
+                    <div class="calculation">12 + 7 = 19</div>
+                </div>
+                <div class="example-card">
+                    <h4>Exemplo 3</h4>
+                    <div class="calculation">45 + 38 = 83</div>
+                </div>
+            </div>
+            
+            <div class="properties"<div class="property-card">
+y-card">
+                    <h4>🔑 Propriedades da Adição</h4>
+                    <ul>
+                        <li><strong>Comutativa:</strong> a + b = b + a</li>
+                        <li><strong>Associativa:</strong> (a + b) + c = a + (b + c)</li>
+                        <li><strong>Elemento Neutro:</strong> a + 0 = a</li>
+                        <li><strong>Elemento Oposto:</strong> a + (-a) = 0</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="tip-box">
+                <h4>Dica Importante!</h4>
+                <p>Na adição, a ordem das parcelas não altera o resultado! Isso significa que 5 + 3 é igual a 3 + 5. Sempre comece somando as unidades, depois as dezenas, e assim por diante!</p>
+            </div>
+            
+            <div class="practice-section">
+                <h3>🎯 Teste seus Conhecimentos!</h3>
+                <div class="quiz-container">
+                    <div class="question" id="q-add">Quanto é 27 + 35?</div>
+                    <div class="options">
+                        <button class="option" onclick="checkAnswer(this, false)">52</button>
+                        <button class="option" onclick="checkAnswer(this, true)">62</button>
+                        <button class="option" onclick="checkAnswer(this, false)">72</button>
+                        <button class="option" onclick="checkAnswer(this, false)">61</button>
+                    </div>
+                    <div class="feedback" id="feedback-add"></div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Subtração -->
+        <div id="sub" class="operation-card card-sub">
+            <div class="card-header">
+                <div class="icon icon-sub">−</div>
+                <h2>Subtração</h2>
+            </div>
+            
+            <div class="concept">
+                <h3>O que é Subtração?</h3>
+                <p>A subtração é a operação inversa da adição. Ela representa a <strong>diferença</strong> entre dois números, ou seja, quanto falta para chegar de um número até outro. É representada pelo sinal de menos (−).</p>
+                <div class="formula-box">a − b = diferença</div>
+            </div>
+            
+            <div class="examples">
+                <div class="example-card">
+                    <h4>Exemplo 1</h4>
+                    <div class="calculation">10 − 4 = 6</div>
+                </div>
+                <div class="example-card">
+                    <h4>Exemplo 2</h4>
+                    <div class="calculation">25 − 12 = 13</div>
+                </div>
+                <div class="example-card">
+                    <h4>Exemplo 3</h4>
+                    <div class="calculation">100 − 45 = 55</div>
+                </div>
+            </div>
+            
+            <div class="tip-box">
+                <h4>Dica de Ouro!</h4>
+                <p>Na subtração, a ordem <strong>ALTERA</strong> o resultado! 10 − 4 é diferente de 4 − 10. Sempre subtraia o menor do maior quando estiver trabalhando com números naturais!</p>
+            </div>
+            
+            <div class="practice-section">
+                <h3>🎯 Teste seus Conhecimentos!</h3>
+                <div class="quiz-container">
+                    <div class="question" id="q-sub">Quanto é 83 − 47?</div>
+                    <div class="options">
+                        <button class="option" onclick="checkAnswer(this, false)">34</button>
+                        <button class="option" onclick="checkAnswer(this, false)">44</button>
+                        <button class="option" onclick="checkAnswer(this, true)">36</button>
+                        <button class="option" onclick="checkAnswer(this, false)">46</button>
+                    </div>
+                    <div class="feedback" id="feedback-sub"></div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Multiplicação -->
+        <div id="mul" class="operation-card card-mul">
+            <div class="card-header">
+                <div class="icon icon-mul">×</div>
+                <h2>Multiplicação</h2>
+            </div>
+            
+            <div class="concept">
+                <h3>O que é Multiplicação?</h3>
+                <p>A multiplicação é uma forma <strong>rápida de adicionar</strong> números iguais várias vezes. É representada pelo sinal × ou ⋅. O resultado chama-se <strong>produto</strong>, o número que multiplicamos é o <strong>multiplicando</strong> e quantas vezes multiplicamos é o <strong>multiplicador</strong>.</p>
+                <div class="formula-box">a × b = produto</div>
+            </div>
+            
+            <div class="examples">
+                <div class="example-card">
+                    <h4>Exemplo 1</h4>
+                    <div class="calculation">4 × 3 = 12<br><small>(4 + 4 + 4)</small></div>
+                </div>
+                <div class="example-card">
+                    <h4>Exemplo 2</h4>
+                    <div class="calculation">7 × 6 = 42</div>
+                </div>
+                <div class="example-card">
+                    <h4>Exemplo 3</h4>
+                    <div class="calculation">12 × 5 = 60</div>
+                </div>
+            </div>
+            
+            <div class="properties">
+                <div class="property-card">
+                    <h4>🔑 Propriedades da Multiplicação</h4>
+                    <ul>
+                        <li><strong>Comutativa:</strong> a × b = b × a</li>
+                        <li><strong>Associativa:</strong> (a × b) × c = a × (b × c)</li>
+                        <li><strong>Elemento Neutro:</strong> a × 1 = a</li>
+                        <li><strong>Elemento Absorvente:</strong> a × 0 = 0</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="tip-box">
+                <h4>Multiplicação na Prática!</h4>
+                <p>Use a <strong>tabuada</strong>! Memorizar a tabuada até o 10 facilita muito os cálculos. Lembre-se: multiplicar por 10 é só acrescentar um zero no final do número!</p>
+            </div>
+            
+            <div class="practice-section">
+                <h3>🎯 Teste seus Conhecimentos!</h3>
+                <div class="quiz-container">
+                    <div class="question" id="q-mul">Quanto é 8 × 7?</div>
+                    <div class="options">
+                        <button class="option" onclick="checkAnswer(this, false)">54</button>
+                        <button class="option" onclick="checkAnswer(this, true)">56</button>
+                        <button class="option" onclick="checkAnswer(this, false)">48</button>
+                        <button class="option" onclick="checkAnswer(this, false)">63</button>
+                    </div>
+                    <div class="feedback" id="feedback-mul"></div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Divisão -->
+        <div id="div" class="operation-card card-div">
+            <div class="card-header">
+                <div class="icon icon-div">÷</div>
+                <h2>Divisão</h2>
+            </div>
+            
+            <div class="concept">
+                <h3>O que é Divisão?</h3>
+                <p>A divisão é a operação inversa da multiplicação. Ela serve para <strong>repartir</strong> uma quantidade em partes iguais. É representada pelo sinal ÷. O número que divide é o <strong>divisor</strong>, o que está sendo dividido é o <strong>dividendo</strong>, o resultado é o <strong>quociente</strong> e o que sobra é o <strong>resto</strong>.</p>
+                <div class="formula-box">dividendo ÷ divisor = quociente</div>
+            </div>
+            
+            <div class="examples">
+                <div class="example-card">
+                    <h4>Exemplo 1</h4>
+                    <div class="calculation">12 ÷ 3 = 4</div>
+                </div>
+                <div class="example-card">
+                    <h4>Exemplo 2</h4>
+                    <div class="calculation">25 ÷ 4 = 6<br><small>resto 1</small></div>
+                </div>
+                <div class="example-card">
+                    <h4>Exemplo 3</h4>
+                    <div class="calculation">100 ÷ 5 = 20</div>
+                </div>
+            </div>
+            
+            <div class="tip-box">
+                <h4>Atenção!</h4>
+                <p><strong>Nunca divida por zero!</strong> A divisão por zero não existe na matemática. Também lembre-se: na divisão, a ordem altera o resultado completamente!</p>
+            </div>
+            
+            <div class="practice-section">
+                <h3>🎯 Teste seus Conhecimentos!</h3>
+                <div class="quiz-container">
+                    <div class="question" id="q-div">Quanto é 72 ÷ 8?</div>
+                    <div class="options">
+                        <button class="option" onclick="checkAnswer(this, false)">8</button>
+                        <button class="option" onclick="checkAnswer(this, false)">7</button>
+                        <button class="option" onclick="checkAnswer(this, true)">9</button>
+                        <button class="option" onclick="checkAnswer(this, false)">6</button>
+                    </div>
+                    <div class="feedback" id="feedback-div"></div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Potência -->
+        <div id="pow" class="operation-card card-pow">
+            <div class="card-header">
+                <div class="icon icon-pow">^</div>
+                <h2>Potenciação</h2>
+            </div>
+            
+            <div class="concept">
+                <h3>O que é Potenciação?</h3>
+                <p>A potenciação é uma forma de representar a <strong>multiplicação de fatores iguais</strong>. É composta por uma <strong>base</strong> (o número que multiplicamos) e um <strong>expoente</strong> (quantas vezes multiplicamos a base).</p>
+                <div class="formula-box">aⁿ = a × a × a ... (n vezes)</div>
+            </div>
+            
+            <div class="examples">
+                <div class="example-card">
+                    <h4>Exemplo 1</h4>
+                    <div class="calculation">2³ = 2 × 2 × 2 = 8</div>
+                </div>
+                <div class="example-card">
+                    <h4>Exemplo 2</h4>
+                    <div class="calculation">5² = 5 × 5 = 25</div>
+                </div>
+                <div class="example-card">
+                    <h4>Exemplo 3</h4>
+                    <div class="calculation">10⁴ = 10.000</div>
+                </div>
+            </div>
+            
+            <div class="properties">
+                <div class="property-card">
+                    <h4>🔑 Propriedades das Potências</h4>
+                    <ul>
+                        <li><strong>Multiplicação:</strong> aᵐ × aⁿ = aᵐ⁺ⁿ</li>
+                        <li><strong>Divisão:</strong> aᵐ ÷ aⁿ = aᵐ⁻ⁿ</li>
+                        <li><strong>Potência de Potência:</strong> (aᵐ)ⁿ = aᵐˣⁿ</li>
+                        <li><strong>Expoente Zero:</strong> a⁰ = 1 (a ≠ 0)</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="tip-box">
+                <h4>Leitura das Potências!</h4>
+                <p>2² = "dois ao quadrado"<br>2³ = "dois ao cubo"<br>2⁴ = "dois à quarta potência"<br>Qualquer número elevado a 1 é ele mesmo!</p>
+            </div>
+            
+            <div class="practice-section">
+                <h3>🎯 Teste seus Conhecimentos!</h3>
+                <div class="quiz-container">
+                    <div class="question" id="q-pow">Quanto é 3⁴?</div>
+                    <div class="options">
+                        <button class="option" onclick="checkAnswer(this, false)">27</button>
+                        <button class="option" onclick="checkAnswer(this, false)">64</button>
+                        <button class="option" onclick="checkAnswer(this, true)">81</button>
+                        <button class="option" onclick="checkAnswer(this, false)">12</button>
+                    </div>
+                    <div class="feedback" id="feedback-pow"></div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Calculadora Interativa -->
+        <div class="operation-card" style="background: linear-gradient(135deg, #1e293b 0%, #334155 100%); color: white;">
+            <div class="card-header">
+                <div class="icon" style="background: linear-gradient(135deg, #f59e0b 0%, #fbbf24 100%);">🧮</div>
+                <h2 style="color: white;">Calculadora Mágica</h2>
+            </div>
+            <p style="margin-bottom: 1.5rem; opacity: 0.9;">Use esta calculadora para praticar todas as operações!</p>
+            
+            <div class="calculator">
+                <div class="calc-display" id="display">0</div>
+                <div class="calc-buttons">
+                    <button class="calc-btn clear" onclick="clearDisplay()">C</button>
+                    <button class="calc-btn" onclick="appendToDisplay('(')">(</button>
+                    <button class="calc-btn" onclick="appendToDisplay(')')">)</button>
+                    <button class="calc-btn operator" onclick="appendToDisplay('/')">÷</button>
+                    
+                    <button class="calc-btn" onclick="appendToDisplay('7')">7</button>
+                    <button class="calc-btn" onclick="appendToDisplay('8')">8</button>
+                    <button class="calc-btn" onclick="appendToDisplay('9')">9</button>
+                    <button class="calc-btn operator" onclick="appendToDisplay('*')">×</button>
+                    
+                    <button class="calc-btn" onclick="appendToDisplay('4')">4</button>
+                    <button class="calc-btn" onclick="appendToDisplay('5')">5</button>
+                    <button class="calc-btn" onclick="appendToDisplay('6')">6</button>
+                    <button class="calc-btn operator" onclick="appendToDisplay('-')">−</button>
+                    
+                    <button class="calc-btn" onclick="appendToDisplay('1')">1</button>
+                    <button class="calc-btn" onclick="appendToDisplay('2')">2</button>
+                    <button class="calc-btn" onclick="appendToDisplay('3')">3</button>
+                    <button class="calc-btn operator" onclick="appendToDisplay('+')">+</button>
+                    
+                    <button class="calc-btn" onclick="appendToDisplay('0')">0</button>
+                    <button class="calc-btn" onclick="appendToDisplay('.')">.</button>
+                    <button class="calc-btn operator" onclick="appendToDisplay('**')">^</button>
+                    <button class="calc-btn equals" onclick="calculate()">=</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+    <p>Feito com <span class="hearts">❤️</span> por <a href="https://vt.tiktok.com/ZSmruyAcx/" target="_blank" style="color: #ec4899; text-decoration: none; font-weight: bold; border-bottom: 2px solid #ec4899; transition: all 0.3s;">Guilherme alves moreira</a></p>
+    <p style="margin-top: 0.5rem; font-size: 0.9rem;">MathMaster &copy; 2025 - Seu trabalho escolar de Matemática</p>
+</footer>
+
+    
+    <script>
+        // Navegação entre operações
+        function showOperation(op) {
+            // Esconde todos os cards
+            document.querySelectorAll('.operation-card').forEach(card => {
+                card.classList.remove('active');
+            });
+            
+            // Mostra o card selecionado
+            document.getElementById(op).classList.add('active');
+            
+            // Scroll suave para o topo
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        
+        // Quiz interativo
+        function checkAnswer(button, isCorrect) {
+            const container = button.parentElement;
+            const feedback = container.nextElementSibling;
+            const options = container.querySelectorAll('.option');
+            
+            // Desabilita todos os botões
+            options.forEach(btn => btn.disabled = true);
+            
+            if (isCorrect) {
+                button.classList.add('correct');
+                feedback.innerHTML = '🎉 Parabéns! Resposta correta!';
+                feedback.style.background = 'rgba(16, 185, 129, 0.3)';
+            } else {
+                button.classList.add('wrong');
+                feedback.innerHTML = '😕 Ops! Tente novamente na próxima!';
+                feedback.style.background = 'rgba(239, 68, 68, 0.3)';
+                
+                // Mostra a resposta correta
+                options.forEach(btn => {
+                    if (btn.onclick.toString().includes('true')) {
+                        btn.classList.add('correct');
+                    }
+                });
+            }
+            
+            feedback.classList.add('show');
+        }
+        
+        // Calculadora
+        let display = document.getElementById('display');
+        let currentInput = '0';
+        
+        function updateDisplay() {
+            display.textContent = currentInput;
+        }
+        
+        function clearDisplay() {
+            currentInput = '0';
+            updateDisplay();
+        }
+        
+        function appendToDisplay(value) {
+            if (currentInput === '0' && value !== '.') {
+                currentInput = value;
+            } else {
+                currentInput += value;
+            }
+            updateDisplay();
+        }
+        
+        function calculate() {
+            try {
+                // Substitui ^ por ** para potência
+                let expression = currentInput.replace(/\^/g, '**');
+                // Avalia a expressão de forma segura
+                let result = Function('"use strict"; return (' + expression + ')')();
+                
+                if (Number.isInteger(result)) {
+                    currentInput = result.toString();
+                } else {
+                    currentInput = result.toFixed(2).toString();
+                }
+                updateDisplay();
+            } catch (error) {
+                currentInput = 'Erro!';
+                updateDisplay();
+                setTimeout(clearDisplay, 1500);
+            }
+        }
+        
+        // Adiciona suporte a teclado
+        document.addEventListener('keydown', (e) => {
+            if (e.key >= '0' && e.key <= '9') appendToDisplay(e.key);
+            if (e.key === '+' || e.key === '-' || e.key === '*' || e.key === '/') appendToDisplay(e.key);
+            if (e.key === '^') appendToDisplay('**');
+            if (e.key === 'Enter') calculate();
+            if (e.key === 'Escape') clearDisplay();
+            if (e.key === '.') appendToDisplay('.');
+            if (e.key === '(') appendToDisplay('(');
+            if (e.key === ')') appendToDisplay(')');
+        });
+        
+        // Animação de entrada inicial
+        window.addEventListener('load', () => {
+            document.querySelector('header').classList.add('fade-in');
+        });
+    </script>
+</body>
+</html>
+
